@@ -1,20 +1,11 @@
 {
-  "total": 10,
-  "passed": 10,
+  "verified_at": "2026-12-20T21:01:39+09:00",
+  "total": 8,
+  "passed": 8,
   "failed": 0,
   "checks": [
     {
-      "name": "syntax app.js",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "syntax links.config.js",
-      "ok": true,
-      "detail": ""
-    },
-    {
-      "name": "ids all present",
+      "name": "ids referenced by app.js exist in index.html",
       "ok": true,
       "detail": "14"
     },
@@ -34,29 +25,39 @@
       "detail": ""
     },
     {
-      "name": "links are placeholders (4 keys)",
+      "name": "links.config.js has all 4 card keys, no PLACEHOLDER",
       "ok": true,
       "detail": {
-        "chromeExtension": "PLACEHOLDER_CHROME_WEB_STORE_URL",
-        "billcraftPro": "PLACEHOLDER_GUMROAD_OR_KMONG_BILLCRAFT_URL",
-        "studyTracker": "PLACEHOLDER_KMONG_STUDY_TRACKER_URL",
-        "stickers": "PLACEHOLDER_KMONG_STICKERS_URL"
+        "chromeExtension": "https://chromewebstore.google.com/detail/ncbolobaanigdkgoikendhdilgeoipjg",
+        "billcraftPro": "https://6381399421573.gumroad.com/l/taoenz",
+        "studyTracker": "https://6381399421573.gumroad.com/l/rytkxn",
+        "stickers": "https://6381399421573.gumroad.com/l/brmbzm"
       }
     },
     {
-      "name": "calc matches python mirror (12 cases x 7 fields)",
+      "name": "link targets reachable (HTTP 200)",
       "ok": true,
-      "detail": ""
+      "detail": {
+        "chromeExtension": "200",
+        "billcraftPro": "200",
+        "studyTracker": "200",
+        "stickers": "200"
+      }
     },
     {
-      "name": "won formatting",
+      "name": "card button labels match link destinations",
       "ok": true,
-      "detail": "1,234,567원"
+      "detail": {
+        "chromeExtension": "Chrome 웹 스토어에서 보기 →",
+        "billcraftPro": "Gumroad에서 보기 →",
+        "studyTracker": "Gumroad에서 보기 →",
+        "stickers": "Gumroad에서 보기 →"
+      }
     },
     {
       "name": "css braces balanced",
       "ok": true,
-      "detail": ""
+      "detail": "78"
     }
   ]
 }
