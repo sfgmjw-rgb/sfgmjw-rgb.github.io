@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BillCraft 무료 도구 — 셀러 마진 계산기 · 귀여운 공부 도구</title>
+  <meta name="description" content="무료 셀러 마진 계산기. 판매가·원가·수수료를 넣으면 순이익과 손익분기 판매가를 바로 계산합니다. 입력값은 브라우저 밖으로 나가지 않습니다.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23FF9EBF'/%3E%3Ccircle cx='50' cy='52' r='26' fill='%23FFF1E0'/%3E%3Ccircle cx='40' cy='50' r='4' fill='%234A3B3B'/%3E%3Ccircle cx='60' cy='50' r='4' fill='%234A3B3B'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="BillCraft Tools 홈">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">BillCraft <em>Tools</em></span>
+    </a>
+    <nav class="nav" aria-label="도구 바로가기">
+      <a href="#calculator">마진 계산기</a>
+      <a href="#more-tools">무료 도구</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">FREE · NO LOGIN · NO TRACKING</p>
+      <h1>가격 정할 때마다<br>계산기 켜지 마세요.</h1>
+      <p class="lead">판매가 · 원가 · 수수료율을 넣으면 <strong>순이익 · 마진율 · 손익분기 판매가</strong>를 바로 보여주는 무료 셀러 계산기입니다. 스마트스토어 · 쿠팡 · Gumroad · Payhip 기본값이 들어 있어요.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#calculator">계산기 바로 쓰기</a>
+        <a class="btn btn-ghost" href="#more-tools">다른 무료 도구 보기</a>
+      </div>
+    </section>
+
+    <section class="calculator" id="calculator" aria-labelledby="calcTitle">
+      <div class="calc-head">
+        <h2 id="calcTitle">셀러 마진 계산기</h2>
+        <p>모든 계산은 이 브라우저 안에서만 이루어집니다.</p>
+      </div>
+
+      <div class="preset-row" role="group" aria-label="플랫폼 프리셋">
+        <button class="preset is-active" type="button" data-preset="smartstore">스마트스토어 <small>수수료 6%</small></button>
+        <button class="preset" type="button" data-preset="coupang">쿠팡 <small>수수료 11%</small></button>
+        <button class="preset" type="button" data-preset="gumroad">Gumroad <small>10% + $0.50</small></button>
+        <button class="preset" type="button" data-preset="payhip">Payhip <small>5% + PayPal</small></button>
+        <button class="preset" type="button" data-preset="custom">직접 입력</button>
+      </div>
+
+      <div class="calc-grid">
+        <form class="calc-form" id="calcForm" autocomplete="off" novalidate>
+          <label class="field">
+            <span>판매가 (원)</span>
+            <input id="price" type="number" inputmode="numeric" min="0" step="100" value="29900">
+          </label>
+          <label class="field">
+            <span>원가 (원)</span>
+            <input id="cost" type="number" inputmode="numeric" min="0" step="100" value="12000">
+          </label>
+          <label class="field">
+            <span>배송·기타 비용 (원)</span>
+            <input id="extra" type="number" inputmode="numeric" min="0" step="100" value="3000">
+          </label>
+          <label class="field">
+            <span>플랫폼 수수료율 (%)</span>
+            <input id="feeRate" type="number" inputmode="decimal" min="0" max="100" step="0.1" value="6">
+          </label>
+          <label class="field">
+            <span>건당 고정 수수료 (원)</span>
+            <input id="feeFixed" type="number" inputmode="numeric" min="0" step="100" value="0">
+          </label>
+          <label class="field checkbox">
+            <input id="vatIncluded" type="checkbox" checked>
+            <span>판매가에 부가세 포함 (공급가 = 판매가 ÷ 1.1)</span>
+          </label>
+        </form>
+
+        <div class="calc-result" aria-live="polite">
+          <div class="result-main">
+            <span class="result-label">예상 순이익</span>
+            <strong id="outProfit">-</strong>
+            <span class="result-sub" id="outMargin">마진율 -</span>
+          </div>
+          <dl class="result-list">
+            <div><dt>공급가 (부가세 제외)</dt><dd id="outNet">-</dd></div>
+            <div><dt>플랫폼 수수료</dt><dd id="outFee">-</dd></div>
+            <div><dt>총 비용</dt><dd id="outCost">-</dd></div>
+            <div><dt>손익분기 판매가</dt><dd id="outBreakEven">-</dd></div>
+          </dl>
+          <div class="target-row">
+            <label for="targetMargin">목표 마진율 (%)</label>
+            <input id="targetMargin" type="number" min="1" max="80" step="1" value="20">
+            <output id="outTargetPrice">-</output>
+          </div>
+          <p class="calc-note">수수료율 프리셋은 2025~2026년 공개 자료를 바탕으로 한 <strong>편집 가능한 기본값</strong>입니다. 실제 요율은 각 플랫폼 셀러센터에서 확인하세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="more" id="more-tools" aria-labelledby="moreTitle">
+      <div class="section-head">
+        <h2 id="moreTitle">다른 무료 도구 · 유료 번들</h2>
+        <p>무료 도구는 계속 늘어나요. 아래 링크는 판매 페이지 공개 후 연결됩니다.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon cat" aria-hidden="true"></div>
+          <h3>Cute Animal Pomodoro</h3>
+          <p>고양이·곰돌이·토끼와 함께하는 무료 크롬 공부 타이머. 25분 집중, 5분 휴식, 오늘 기록까지 로컬 저장.</p>
+          <a class="card-link" href="#" data-link-key="chromeExtension">Chrome 웹 스토어에서 보기 →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon bill" aria-hidden="true">₩</div>
+          <h3>BillCraft Pro — 견적서·마진 계산기</h3>
+          <p>한/영 견적서·인보이스 PDF와 마진 계산을 한 화면에서. 구매담당자·프리랜서·셀러용 유료 버전.</p>
+          <a class="card-link" href="#" data-link-key="billcraftPro">유료 버전 보기 →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon bear" aria-hidden="true"></div>
+          <h3>동물 스터디·습관 트래커 (Notion)</h3>
+          <p>귀여운 동물 캐릭터와 함께하는 파스텔 스터디·습관·독서·용돈 관리 노션 템플릿.</p>
+          <a class="card-link" href="#" data-link-key="studyTracker">크몽에서 보기 →</a>
+        </article>
+        <article class="card">
+          <div class="card-icon bunny" aria-hidden="true"></div>
+          <h3>동물 스티커 · 플래너 PDF 번들</h3>
+          <p>굿노트·프린터블로 쓰는 귀여운 동물 스티커 48종과 파스텔 데일리 플래너 PDF.</p>
+          <a class="card-link" href="#" data-link-key="stickers">크몽에서 보기 →</a>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 BillCraft Tools · 무료 도구는 계속 무료입니다. 결제는 외부 마켓(Gumroad·크몽)에서 안전하게 이루어지며, 이 페이지는 카드 정보를 받지 않습니다.</p>
+    <p class="tiny">이 페이지는 GitHub Pages 무료 호스팅에 올릴 수 있도록 만든 정적 페이지입니다. 입력값은 서버로 전송되지 않습니다.</p>
+  </footer>
+
+  <script src="links.config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+{
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "checks": [
+    {
+      "name": "syntax app.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "syntax links.config.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "ids all present",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "name": "no external resources in html",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no external url in css",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no fetch/xhr in app.js",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "links are placeholders (4 keys)",
+      "ok": true,
+      "detail": {
+        "chromeExtension": "PLACEHOLDER_CHROME_WEB_STORE_URL",
+        "billcraftPro": "PLACEHOLDER_GUMROAD_OR_KMONG_BILLCRAFT_URL",
+        "studyTracker": "PLACEHOLDER_KMONG_STUDY_TRACKER_URL",
+        "stickers": "PLACEHOLDER_KMONG_STICKERS_URL"
+      }
+    },
+    {
+      "name": "calc matches python mirror (12 cases x 7 fields)",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "won formatting",
+      "ok": true,
+      "detail": "1,234,567원"
+    },
+    {
+      "name": "css braces balanced",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}
