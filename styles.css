@@ -106,6 +106,7 @@ main { max-width: 1080px; margin: 0 auto; padding: 0 24px 48px; }
 .card-icon.bear { background: linear-gradient(135deg, #e2b98d, #c49160); }
 .card-icon.bunny { background: linear-gradient(135deg, #e9dcff, #c9d9ff); }
 .card-icon.bill { background: linear-gradient(135deg, var(--pink), var(--pink-deep)); font-size: 20px; }
+.card-icon.puppy { background: linear-gradient(135deg, #b8efe3, var(--mint)); }
 .card h3 { margin: 0; font-size: 16px; }
 .card p { margin: 0; font-size: 13px; color: var(--ink-soft); flex: 1; }
 .card-link { font-size: 13px; font-weight: 800; color: var(--pink-deep); text-decoration: none; }

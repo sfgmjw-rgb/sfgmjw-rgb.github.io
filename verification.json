@@ -1,5 +1,5 @@
 {
-  "verified_at": "2026-12-20T21:01:39+09:00",
+  "verified_at": "2026-12-22T17:43:27+09:00",
   "total": 8,
   "passed": 8,
   "failed": 0,
@@ -7,17 +7,20 @@
     {
       "name": "ids referenced by app.js exist in index.html",
       "ok": true,
-      "detail": "14"
+      "detail": {
+        "count": 14,
+        "missing": []
+      }
     },
     {
       "name": "no external resources in html",
       "ok": true,
-      "detail": ""
+      "detail": []
     },
     {
       "name": "no external url in css",
       "ok": true,
-      "detail": ""
+      "detail": []
     },
     {
       "name": "no fetch/xhr in app.js",
@@ -35,29 +38,32 @@
       }
     },
     {
-      "name": "link targets reachable (HTTP 200)",
+      "name": "mutual links (root -> kids/, kids/ -> ../) + 4 live card bindings present",
       "ok": true,
       "detail": {
-        "chromeExtension": "200",
-        "billcraftPro": "200",
-        "studyTracker": "200",
-        "stickers": "200"
+        "rootCardKeys": [
+          "chromeExtension",
+          "billcraftPro",
+          "studyTracker",
+          "stickers"
+        ],
+        "rootNavAndCardLink": true,
+        "kidsFooterBackLink": true
       }
     },
     {
-      "name": "card button labels match link destinations",
+      "name": "kids/ deploy files complete",
       "ok": true,
       "detail": {
-        "chromeExtension": "Chrome 웹 스토어에서 보기 →",
-        "billcraftPro": "Gumroad에서 보기 →",
-        "studyTracker": "Gumroad에서 보기 →",
-        "stickers": "Gumroad에서 보기 →"
+        "missing": [],
+        "count": 22,
+        "filesOnDisk": 22
       }
     },
     {
       "name": "css braces balanced",
       "ok": true,
-      "detail": "78"
+      "detail": 79
     }
   ]
 }

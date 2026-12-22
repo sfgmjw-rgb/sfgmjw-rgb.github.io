@@ -7,7 +7,9 @@
 
 | 파일 | 역할 |
 |---|---|
-| `index.html` | 랜딩 + 실제 작동하는 셀러 마진 계산기 + 도구 카드 4개 |
+| `index.html` | 랜딩 + 실제 작동하는 셀러 마진 계산기 + 도구 카드 5개(무료 동물 제작기 `/kids/` 포함) |
+| `kids/` | 13호 무료 동물 이름표·시간표·칭찬판 제작기 (`https://sfgmjw-rgb.github.io/kids/`) — 하단에 셀러 마진 계산기로 돌아가는 `../` 링크 포함 |
+| `robots.txt` | 크롤러 안내 · `/kids/sitemap.xml` 연결 |
 | `styles.css` | 파스텔 반응형 스타일 (데스크톱·모바일) |
 | `app.js` | 마진·손익분기·목표마진가 계산, 프리셋 5종, 링크 활성화 |
 | `links.config.js` | 판매·스토어 URL 설정 (카드 링크 4개) |
@@ -38,6 +40,7 @@ python3 -m http.server 8000
 | `billcraftPro` | BillCraft — 견적서·마진 계산기 (KR/EN) | https://6381399421573.gumroad.com/l/taoenz |
 | `studyTracker` | 카와이 동물 스터디 플래너 (PDF·엑셀) | https://6381399421573.gumroad.com/l/rytkxn |
 | `stickers` | 동물 스티커 · 플래너 PDF 번들 | https://6381399421573.gumroad.com/l/brmbzm |
+| (내부 링크) | 동물 이름표·시간표·칭찬판 만들기 (무료) | `/kids/` — `links.config.js` 키 없이 일반 상대 링크 |
 
 - 값이 `PLACEHOLDER`로 시작하면 `app.js`가 해당 카드 링크를 "준비 중"으로 잠급니다. 새 상품이 공개되면 `links.config.js`의 값만 실제 URL로 바꿔 commit·push하면 링크가 자동으로 활성화됩니다.
 - 카드 버튼 문구(`index.html`의 `card-link`)는 링크 대상(Chrome 웹 스토어 / Gumroad)과 같게 맞춰 둡니다.

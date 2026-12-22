@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sfgmjw-rgb.github.io/kids/sitemap.xml
